@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Mukta', system-ui, sans-serif;
+  --font-display: 'Rozha One', Georgia, serif;
+
+  --color-rani-50: #fdf2f6;
+  --color-rani-100: #fae1ea;
+  --color-rani-200: #f3bfd1;
+  --color-rani-500: #c72a6b;
+  --color-rani-600: #a8124f;
+  --color-rani-700: #8a0c40;
+  --color-marigold-100: #fff0d2;
+  --color-marigold-400: #ffb938;
+  --color-marigold-700: #8f5200;
+  --color-aubergine-700: #4a2341;
+  --color-aubergine-800: #3a1933;
+  --color-aubergine-900: #2e1328;
+  --color-leaf-100: #dcf3ea;
+  --color-leaf-600: #00805f;
+  --color-leaf-700: #00634a;
+  --color-danger-100: #fde3e0;
+  --color-danger-600: #c0281c;
+  --color-ink: #261a24;
+  --color-muted: #675965;
+  --color-line: #e5dfe5;
+  --color-surface: #f8f6f9;
+  --color-panel: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-base text-ink antialiased;
+  }
+  h1 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rani-600);
+    outline-offset: 2px;
+  }
+}
+
+/* A row of marigold scallops, like the toran hung over a doorway on wedding days. */
+@utility toran {
+  height: 12px;
+  background: radial-gradient(circle at 12px 0, var(--color-marigold-400) 10px, transparent 10.5px) 0 0 / 24px 12px repeat-x;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
